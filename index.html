@@ -215,15 +215,6 @@
       box-shadow: var(--shadow);
       padding: 22px;
     }
-    .banner-notice {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      border-left: 5px solid var(--teal-bright);
-      background: linear-gradient(90deg, #ffffff 0%, var(--accent-pale) 100%);
-    }
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -441,14 +432,6 @@
   </header>
 
   <main class="main-container">
-    <section id="guardianSummaryBanner" class="card banner-notice hidden">
-      <div>
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#0f766e;">GUARDIAN ONLY · 🔏 パスコード保護</div>
-        <div style="font-size:16px;font-weight:800;color:#0b4f6c;">保護者向けお知らせ・その他資料</div>
-        <div id="guardianSummaryMeta" style="font-size:12px;color:#4b6b75;">最新情報を確認できます。</div>
-      </div>
-      <button type="button" class="btn btn-gold" onclick="selectTab('guardianNotice')">一覧を開く</button>
-    </section>
     <div id="tabContent"></div>
   </main>
 
@@ -600,7 +583,7 @@
       { id: 'studentNotice', label: '部員向けお知らせ', badge: '生徒限定', lockKey: 'studentNotice' },
       { id: 'videos', label: '試合動画', badge: '', lockKey: 'videos' },
       { id: 'trainingInput', label: 'トレーニング記録入力', badge: '' },
-      { id: 'trainingResults', label: 'トレーニング成果', badge: '要パスコード', lockKey: 'trainingResults' },
+      { id: 'trainingResults', label: 'トレーニング成果', badge: '', lockKey: 'trainingResults' },
       { id: 'attendance', label: '欠席・遅刻・早退・見学連絡', badge: '' },
       { id: 'results', label: '試合結果入力', badge: '' },
       { id: 'analytics', label: 'データ分析', badge: '', lockKey: 'analytics' },
@@ -1340,11 +1323,6 @@
           `;
         }).join('');
 
-        const banner = document.getElementById('guardianSummaryBanner');
-        banner.classList.toggle('hidden', state.roleView !== 'guardian');
-        document.getElementById('guardianSummaryMeta').textContent =
-          `登録お知らせ：${(state.guardianNotices || []).length}件 ／ 資料：${(state.guardianMaterials || []).length}件`;
-
         document.getElementById('tabContent').innerHTML = renderTabContent();
       } catch (err) {
         const tc = document.getElementById('tabContent');
@@ -1354,7 +1332,6 @@
       }
     }
 
-    // 起動時とタブ再表示時のみ取得（60秒ごとの自動更新は廃止）
     renderAll();
     fetchFromGas({ showFeedback: false, force: false });
     document.addEventListener('visibilitychange', () => {
